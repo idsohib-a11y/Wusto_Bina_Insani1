@@ -1,0 +1,20 @@
+{
+  "name": "WUSTHO BINA INSAN — Portal Akademik",
+  "short_name": "Wustho Bina Insan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#022c22",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "logo-wustho.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo-wustho.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
