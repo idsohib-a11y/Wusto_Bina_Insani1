@@ -285,7 +285,7 @@
         </div>
       </div>
 
-      <!-- 4B. KELOLA AKUN BENDAHARA (KASIR) -->
+      <!-- 4B. KELOLA AKUN BENDAHARA (OLEH ADMIN) -->
       <div id="secBendahara" class="admin-sec hidden">
         <div class="enterprise-card p-4 mb-4">
           <h5 id="titleFormBendahara" class="fw-bold text-success mb-3"><i class="bi bi-cash-coin me-2"></i>+ Tambah Akun Bendahara (Kasir)</h5>
@@ -380,17 +380,18 @@
       <div class="col-md-4"><div class="enterprise-card p-3 border-start border-5 border-warning"><small class="text-muted fw-bold">SALDO KAS BERSIH</small><h3 id="bndSaldoAkhir" class="fw-extrabold text-dark m-0 mt-1">Rp 0</h3></div></div>
     </div>
 
+    <!-- NAVIGASI TAB BENDAHARA (TERMASUK MENU EDIT AKUN & PASSWORD) -->
     <ul class="nav nav-pills guru-tabs mb-4">
       <li class="nav-item"><button class="nav-link active" onclick="bukaMenuBendahara('bTabInfak', this)"><i class="bi bi-wallet2 me-1"></i> 1. Pembayaran Infak Siswa & Struk</button></li>
       <li class="nav-item"><button class="nav-link" onclick="bukaMenuBendahara('bTabKeluar', this)"><i class="bi bi-cart-dash-fill me-1 text-danger"></i> 2. Pengeluaran Kas</button></li>
       <li class="nav-item"><button class="nav-link" onclick="bukaMenuBendahara('bTabRekapKas', this)"><i class="bi bi-file-earmark-spreadsheet-fill me-1 text-info"></i> 3. Rekap Pemasukan & Pengeluaran</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuBendahara('bTabEditAkun', this)"><i class="bi bi-person-gear me-1 text-warning"></i> 4. Edit Akun & Password</button></li>
     </ul>
 
     <!-- TAB 1: PEMBAYARAN INFAK SISWA & PENCARIAN -->
     <div id="bTabInfak" class="bnd-sec">
       <div class="enterprise-card p-4 mb-4">
         <h5 class="fw-bold text-success mb-3"><i class="bi bi-receipt-cutoff me-2"></i>Loket Pembayaran Infak Siswa</h5>
-        
         <div class="row g-3 bg-light p-3 rounded-4 border mb-4">
           <div class="col-md-4">
             <label class="form-label small fw-bold text-dark"><i class="bi bi-funnel-fill text-success me-1"></i>1. Kolom Filter Kelas</label>
@@ -426,19 +427,11 @@
               <option value="Infak Kegiatan / Ujian">Infak Kegiatan / Ujian</option>
             </select>
           </div>
-          <div class="col-md-4">
-            <label class="form-label small fw-bold">Nominal Pembayaran (Rp)</label>
-            <input type="number" id="infakNominal" class="form-control fw-bold text-success" placeholder="Cth: 150000">
-          </div>
-          <div class="col-md-4">
-            <label class="form-label small fw-bold">Keterangan (Opsional)</label>
-            <input type="text" id="infakKet" class="form-control" placeholder="Cth: Lunas">
-          </div>
+          <div class="col-md-4"><label class="form-label small fw-bold">Nominal Pembayaran (Rp)</label><input type="number" id="infakNominal" class="form-control fw-bold text-success" placeholder="Cth: 150000"></div>
+          <div class="col-md-4"><label class="form-label small fw-bold">Keterangan (Opsional)</label><input type="text" id="infakKet" class="form-control" placeholder="Cth: Lunas"></div>
         </div>
 
-        <button onclick="prosesBayarInfak()" class="btn btn-primary btn-lg w-100 fw-bold mt-4 py-3">
-          <i class="bi bi-printer-fill me-2"></i>Simpan Pembayaran & Keluarkan Struk
-        </button>
+        <button onclick="prosesBayarInfak()" class="btn btn-primary btn-lg w-100 fw-bold mt-4 py-3"><i class="bi bi-printer-fill me-2"></i>Simpan Pembayaran & Keluarkan Struk</button>
       </div>
 
       <div class="enterprise-card p-4">
@@ -498,6 +491,45 @@
           <tbody id="tbodyBukuKas"></tbody>
           <tfoot id="tfootBukuKas" class="fw-bold bg-light"></tfoot>
         </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: EDIT AKUN, USERNAME & PASSWORD BENDAHARA -->
+    <div id="bTabEditAkun" class="bnd-sec enterprise-card p-4 hidden">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <i class="bi bi-shield-lock-fill text-success fs-4"></i>
+        <div>
+          <h5 class="fw-bold m-0 text-dark">Pengaturan Akun & Keamanan Kasir (Bendahara)</h5>
+          <p class="text-muted small m-0">Ubah nama tampilan struk, username login, atau password akun Anda.</p>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="col-md-6">
+          <label class="form-label small fw-bold">Nama Lengkap Bendahara (Tercetak di Struk)</label>
+          <input type="text" id="bndEditSelfNama" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-bold">NIP / Nomor Pegawai Kasir</label>
+          <input type="text" id="bndEditSelfNip" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-bold text-success">Username Login Baru</label>
+          <input type="text" id="bndEditSelfUser" class="form-control border-success">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-bold text-danger">Password Baru (Kosongkan jika tidak diganti)</label>
+          <div class="input-group">
+            <input type="password" id="bndEditSelfPass" class="form-control" placeholder="Masukkan password baru...">
+            <button class="btn btn-outline-secondary" type="button" onclick="togglePassBnd()"><i id="iconEyeBnd" class="bi bi-eye"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button onclick="simpanEditAkunBendaharaSendiri()" class="btn btn-primary fw-bold px-4 py-2">
+          <i class="bi bi-check-circle-fill me-1"></i> Simpan Perubahan Akun & Password
+        </button>
       </div>
     </div>
   </div>
@@ -836,12 +868,25 @@
       el.classList.add('active');
     }
 
+    function togglePassBnd() {
+      const inp = document.getElementById('bndEditSelfPass');
+      const ico = document.getElementById('iconEyeBnd');
+      if (inp.type === 'password') { inp.type = 'text'; ico.classList.replace('bi-eye', 'bi-eye-slash'); }
+      else { inp.type = 'password'; ico.classList.replace('bi-eye-slash', 'bi-eye'); }
+    }
+
     function renderBendaharaUI() {
       document.getElementById('bndHeaderSchoolName').innerText = getNamaSekolahAktif();
       document.getElementById('bndHeaderLogo').src = getLogoSekolahAktif();
       document.getElementById('bndHeaderNama').innerText = currentUser.nama;
       document.getElementById('bndHeaderNip').innerText = "NIP / ID Kasir: " + (currentUser.nip || "-");
       document.getElementById('badgeTglBendahara').innerText = `${getHariIniIndonesia()}, ${appData.hariIniTanggal}`;
+
+      // Isi form Edit Akun Bendahara Mandiri
+      document.getElementById('bndEditSelfNama').value = currentUser.nama;
+      document.getElementById('bndEditSelfNip').value = currentUser.nip || '-';
+      document.getElementById('bndEditSelfUser').value = currentUser.username;
+      document.getElementById('bndEditSelfPass').value = '';
 
       const infakList = appData.rawInfakSiswa || [];
       const keluarList = appData.rawPengeluaranKas || [];
@@ -858,6 +903,29 @@
       renderTabelInfak();
       renderTabelPengeluaran();
       renderTabelBukuKas(totalMasuk, totalKeluar, saldoAkhir);
+    }
+
+    async function simpanEditAkunBendaharaSendiri() {
+      const namaBaru = document.getElementById('bndEditSelfNama').value.trim();
+      const nipBaru = document.getElementById('bndEditSelfNip').value.trim();
+      const usernameBaru = document.getElementById('bndEditSelfUser').value.trim();
+      const passwordBaru = document.getElementById('bndEditSelfPass').value.trim();
+
+      if (!namaBaru || !usernameBaru) return alert("Nama lengkap dan Username wajib diisi!");
+
+      const res = await callAPI('updateProfilBendahara', {
+        id: currentUser.id,
+        namaBaru,
+        nipBaru,
+        usernameBaru,
+        passwordBaru
+      }, "Memperbarui Kredensial Akun...");
+
+      alert(res.message);
+      if (res.status === 'success' && res.updatedUser) {
+        currentUser = res.updatedUser;
+        await refreshAllData();
+      }
     }
 
     function filterDaftarSiswaInfak() {
