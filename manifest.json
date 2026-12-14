@@ -1,6 +1,7 @@
 {
-  "name": "WUSTHO BINA INSAN — Portal Akademik",
-  "short_name": "Wustho Bina Insan",
+  "name": "Wustho Bina Insani",
+  "short_name": "Wustho Bina Insani",
+  "description": "Portal Akademik & Keuangan Sekolah Wustho Bina Insani",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#022c22",
